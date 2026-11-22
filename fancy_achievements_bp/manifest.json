@@ -1,0 +1,42 @@
+{
+    "format_version": 2,
+    "header": {
+        "name": "pack.name",
+        "description": "pack.description",
+        "uuid": "ca82a783-d2a7-4150-865d-06a48ffe4b3a",
+        "version": [1, 0, 0],
+        "min_engine_version": [1, 26, 50]
+    },
+    "modules": [
+        {
+            "type": "data",
+            "uuid": "11da279e-b00b-4de9-98cb-43864f7dca73",
+            "version": [1, 0, 0]
+        },
+        {
+            "type": "script",
+            "language": "javascript",
+            "uuid": "db20fa53-b95c-47fd-b952-898bdb4b3824",
+            "version": [1, 0, 0],
+            "entry": "scripts/Main.js"
+        }
+    ],
+    "dependencies": [
+        {
+            "module_name": "@minecraft/server",
+            "version": "2.10.0"
+        },
+        {
+            "module_name": "@minecraft/server-ui",
+            "version": "2.2.0"
+        },
+        {
+            "uuid": "ef732902-b3a1-49ed-b23b-24f09ba8a74b",
+            "version": [1, 0, 0]
+        }
+    ],
+    "metadata": {
+        "authors": ["PrimeStrat"],
+        "product_type": "addon"
+    }
+}
