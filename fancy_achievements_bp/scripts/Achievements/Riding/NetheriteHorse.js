@@ -1,4 +1,4 @@
-import { Dimension, EquipmentSlot, Player } from "@minecraft/server";
+import { Dimension, Player } from "@minecraft/server";
 import { Util } from "../../Util.js";
 
 export const DEFINITION = {
@@ -13,7 +13,7 @@ export const DEFINITION = {
      */
     condition: (ev) => {
         const mount = ev.player.getComponent("minecraft:riding")?.entityRidingOn;
-        return mount?.typeId === "minecraft:horse" && Util.equipment(mount, EquipmentSlot.Body)?.typeId === "minecraft:netherite_horse_armor";
+        return mount?.typeId === "minecraft:horse" && mount.getComponent("minecraft:inventory") !== undefined && Util.countItem(mount, "minecraft:netherite_horse_armor") > 0;
     },
     /**
      * Finds who earns the achievement.

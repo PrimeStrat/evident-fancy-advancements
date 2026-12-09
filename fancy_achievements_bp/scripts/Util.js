@@ -115,8 +115,8 @@ export class Util {
     }
 
     /**
-     * Counts one item type in a player's inventory.
-     * @param {Player} player The player.
+     * Counts one item type in an entity's inventory.
+     * @param {Entity} player The entity with an inventory.
      * @param {string} type The item id.
      * @returns {number} The total amount.
      */

@@ -13,7 +13,7 @@ export const DEFINITION = {
      * @returns {boolean} True when complete.
      */
     condition: (ev) => {
-        return ev.cause !== "Loaded" && ev.entity.typeId === "minecraft:sniffer" && ev.entity.dimension.id === END && ev.entity.getComponent("minecraft:is_baby") !== undefined;
+        return ev.cause !== "Loaded" && ev.entity.typeId === "minecraft:sniffer" && ev.entity.dimension.id === END;
     },
     /**
      * Finds who earns the achievement.

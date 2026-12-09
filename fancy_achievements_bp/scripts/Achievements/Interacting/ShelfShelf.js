@@ -1,5 +1,4 @@
-import { Player, PlayerInteractWithBlockAfterEvent, system } from "@minecraft/server";
-import { AchievementManager } from "../../AchievementManager.js";
+import { Player, PlayerInteractWithBlockAfterEvent } from "@minecraft/server";
 
 export const DEFINITION = {
     id: "shelf_shelf",
@@ -12,24 +11,7 @@ export const DEFINITION = {
      * @returns {boolean} True when complete.
      */
     condition: (ev) => {
-        const block = ev.block;
-        const player = ev.player;
-        if (!block.typeId.endsWith("_shelf") || block.typeId === "minecraft:chiseled_bookshelf" || !ev.beforeItemStack?.typeId.endsWith("_shelf")) {
-            return false;
-        }
-        system.run(() => {
-            if (!player.isValid || !block.isValid) {
-                return;
-            }
-            const container = block.getComponent("minecraft:inventory")?.container;
-            for (let slot = 0; slot < (container?.size ?? 0); slot++) {
-                if (container.getItem(slot)?.typeId.endsWith("_shelf")) {
-                    AchievementManager.unlock(player, "shelf_shelf");
-                    return;
-                }
-            }
-        });
-        return false;
+        return !ev.player.isSneaking && ev.block.typeId.endsWith("_shelf") && ev.beforeItemStack?.typeId.endsWith("_shelf") === true;
     },
     /**
      * Finds who earns the achievement.

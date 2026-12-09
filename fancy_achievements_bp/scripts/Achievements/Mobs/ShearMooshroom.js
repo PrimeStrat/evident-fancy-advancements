@@ -11,7 +11,7 @@ export const DEFINITION = {
      * @returns {boolean} True when complete.
      */
     condition: (ev) => {
-        return ev.target.typeId === "minecraft:mooshroom" && ev.beforeItemStack?.typeId === "minecraft:shears" && !ev.target.getComponent("minecraft:is_baby");
+        return ev.target.typeId === "minecraft:mooshroom" && ev.beforeItemStack?.typeId === "minecraft:shears" && !ev.target.isValid;
     },
     /**
      * Finds who earns the achievement.

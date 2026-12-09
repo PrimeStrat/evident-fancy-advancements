@@ -1,4 +1,4 @@
-import { ButtonPushAfterEvent, LeverActionAfterEvent, Player, PlayerInteractWithBlockAfterEvent, PressurePlatePushAfterEvent } from "@minecraft/server";
+import { ButtonPushAfterEvent, LeverActionAfterEvent, Player, PlayerInteractWithBlockBeforeEvent, PressurePlatePushAfterEvent, system } from "@minecraft/server";
 import { AchievementManager } from "../../AchievementManager.js";
 import { DOORS } from "../../Config.js";
 import { Util } from "../../Util.js";
@@ -11,22 +11,27 @@ export const DEFINITION = {
     unit: "doors",
     triggers: [
         {
-            event: "playerInteractWithBlock",
+            event: "beforePlayerInteractWithBlock",
             /**
              * Checks whether this event completes the achievement.
-             * @param {PlayerInteractWithBlockAfterEvent} ev The event data.
+             * @param {PlayerInteractWithBlockBeforeEvent} ev The event data.
              * @returns {boolean} True when complete.
              */
             condition: (ev) => {
                 const type = ev.block.typeId;
-                if (type.endsWith("_door") && type !== "minecraft:iron_door" && !ev.player.isSneaking) {
-                    AchievementManager.addToSet(ev.player, "open_doors", type.replace("minecraft:", "").replace("waxed_", "").replace("_door", ""), DOORS);
+                const player = ev.player;
+                if (type.endsWith("_door") && type !== "minecraft:iron_door" && !player.isSneaking) {
+                    system.run(() => {
+                        if (player.isValid) {
+                            AchievementManager.addToSet(player, "open_doors", type.replace("minecraft:", "").replace("waxed_", "").replace("_door", ""), DOORS);
+                        }
+                    });
                 }
                 return false;
             },
             /**
              * Finds who earns the achievement.
-             * @param {PlayerInteractWithBlockAfterEvent} ev The event data.
+             * @param {PlayerInteractWithBlockBeforeEvent} ev The event data.
              * @returns {Player | Player[] | undefined} The credited players.
              */
             getPlayer: (ev) => {

@@ -1,6 +1,6 @@
-import { EntitySpawnAfterEvent, Player, PlayerPlaceBlockAfterEvent, system } from "@minecraft/server";
+import { EntitySpawnAfterEvent, Player, PlayerInteractWithBlockAfterEvent, system } from "@minecraft/server";
 import { AchievementManager } from "../../AchievementManager.js";
-import { GOLEMS } from "../../Config.js";
+import { GOLEM_BLOCKS, GOLEM_WINDOW, GOLEMS } from "../../Config.js";
 import { SharedState } from "../../SharedState.js";
 import { Util } from "../../Util.js";
 
@@ -12,25 +12,22 @@ export const DEFINITION = {
     unit: "golems",
     triggers: [
         {
-            event: "playerPlaceBlock",
+            event: "playerInteractWithBlock",
             /**
              * Checks whether this event completes the achievement.
-             * @param {PlayerPlaceBlockAfterEvent} ev The event data.
+             * @param {PlayerInteractWithBlockAfterEvent} ev The event data.
              * @returns {boolean} True when complete.
              */
             condition: (ev) => {
-                const type = ev.block.typeId;
-                if (type === "minecraft:carved_pumpkin" || type === "minecraft:lit_pumpkin") {
-                    SharedState.pumpkins = SharedState.pumpkins.filter((placed) => {
-                        return system.currentTick - placed.tick <= 40;
-                    });
-                    SharedState.pumpkins.push({ player: ev.player, tick: system.currentTick, dimension: ev.dimension.id, location: ev.block.location });
+                const type = ev.beforeItemStack?.typeId.replace("minecraft:", "");
+                if (GOLEM_BLOCKS.includes(type)) {
+                    SharedState.golemPlacements.set(ev.player.id, { player: ev.player, tick: system.currentTick, dimension: ev.block.dimension.id, location: ev.block.location });
                 }
                 return false;
             },
             /**
              * Finds who earns the achievement.
-             * @param {PlayerPlaceBlockAfterEvent} ev The event data.
+             * @param {PlayerInteractWithBlockAfterEvent} ev The event data.
              * @returns {Player | Player[] | undefined} The credited players.
              */
             getPlayer: (ev) => {
@@ -54,12 +51,14 @@ export const DEFINITION = {
                     if (!golem.isValid) {
                         return;
                     }
-                    for (const placed of SharedState.pumpkins) {
-                        const recent = system.currentTick - placed.tick <= 40;
-                        if (recent && placed.player.isValid && placed.dimension === golem.dimension.id && Util.distanceSquared(placed.location, golem.location) <= 36) {
+                    SharedState.golemPlacements.forEach((placed, playerId) => {
+                        if (system.currentTick - placed.tick > GOLEM_WINDOW) {
+                            SharedState.golemPlacements.delete(playerId);
+                        } else if (placed.player.isValid && placed.dimension === golem.dimension.id && Util.distanceSquared(placed.location, golem.location) <= 36) {
                             AchievementManager.addToSet(placed.player, "summon_golems", type, GOLEMS);
+                            SharedState.golemPlacements.delete(playerId);
                         }
-                    }
+                    });
                 }, 2);
                 return false;
             },

@@ -5,13 +5,15 @@ import { Player, system } from "@minecraft/server";
  */
 export class SharedState {
     static arrowKills = new Map();
-    static pumpkins = [];
     static raftUses = [];
     static sherdDrops = [];
     static turtleSplashes = [];
     static bannerTicks = new Map();
+    static golemPlacements = new Map();
+    static daylightClickers = new Map();
     static ladders = new Map();
     static lastLocations = new Map();
+    static tickLocations = new Map();
     static spyglasses = new Map();
 
     /**

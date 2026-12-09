@@ -18,6 +18,15 @@ export class PlayerWatcher {
         system.runInterval(() => {
             PlayerWatcher.tick();
         }, WATCH_INTERVAL);
+        system.runInterval(() => {
+            for (const player of world.getAllPlayers()) {
+                SharedState.tickLocations.set(player.id, {
+                    tick: system.currentTick,
+                    location: { dimension: player.dimension.id, ...player.location },
+                    previous: SharedState.tickLocations.get(player.id)?.location
+                });
+            }
+        }, 1);
     }
 
     /**

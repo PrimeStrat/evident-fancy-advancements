@@ -19,9 +19,9 @@ export const DIMENSIONS = [OVERWORLD, NETHER, END];
 
 export const REQUIRED_EFFECTS = [
     "absorption", "bad_omen", "blindness", "breath_of_the_nautilus", "conduit_power", "darkness",
-    "fatal_poison", "fire_resistance", "haste", "health_boost", "hunger", "infested", "invisibility",
+    "fire_resistance", "haste", "hunger", "infested", "invisibility",
     "jump_boost", "levitation", "mining_fatigue", "nausea", "night_vision", "oozing", "poison",
-    "raid_omen", "regeneration", "resistance", "saturation", "slow_falling", "slowness", "speed",
+    "raid_omen", "regeneration", "resistance", "slow_falling", "slowness", "speed",
     "strength", "trial_omen", "village_hero", "water_breathing", "weakness", "weaving", "wind_charged", "wither"
 ];
 
@@ -35,8 +35,8 @@ export const FOODS = [
 ];
 
 export const HOSTILES = [
-    "blaze", "bogged", "breeze", "cave_spider", "creeper", "drowned", "elder_guardian", "ender_dragon",
-    "endermite", "evocation_illager", "ghast", "guardian", "hoglin", "husk", "magma_cube", "parched",
+    "blaze", "bogged", "breeze", "cave_spider", "creaking", "creeper", "drowned", "elder_guardian", "ender_dragon",
+    "endermite", "evocation_illager", "frostbite", "ghast", "guardian", "hoglin", "husk", "magma_cube", "parched",
     "phantom", "piglin_brute", "pillager", "ravager", "shulker", "silverfish", "skeleton", "slime",
     "spider", "stray", "vex", "vindicator", "warden", "witch", "wither", "wither_skeleton", "zoglin",
     "zombie", "zombie_villager_v2"
@@ -57,12 +57,17 @@ export const DOORS = [
 ];
 
 export const GOLEMS = ["iron_golem", "copper_golem", "snow_golem"];
+export const GOLEM_BLOCKS = [
+    "carved_pumpkin", "lit_pumpkin", "iron_block", "snow", "copper_block", "exposed_copper", "weathered_copper", "oxidized_copper",
+    "waxed_copper", "waxed_exposed_copper", "waxed_weathered_copper", "waxed_oxidized_copper"
+];
+export const GOLEM_WINDOW = 20;
 
 export const SNOW_BIOMES = [
     "minecraft:cold_beach", "minecraft:cold_taiga", "minecraft:cold_taiga_hills", "minecraft:cold_taiga_mutated",
     "minecraft:deep_frozen_ocean", "minecraft:frozen_ocean", "minecraft:frozen_peaks", "minecraft:frozen_river",
-    "minecraft:grove", "minecraft:ice_mountains", "minecraft:ice_plains", "minecraft:ice_plains_spikes",
-    "minecraft:jagged_peaks", "minecraft:legacy_frozen_ocean", "minecraft:snowy_slopes"
+    "minecraft:grove", "minecraft:ice_caves", "minecraft:ice_mountains", "minecraft:ice_plains", "minecraft:ice_plains_spikes",
+    "minecraft:jagged_peaks", "minecraft:snowy_slopes"
 ];
 
 export const CAMPFIRE_FOODS = ["beef", "porkchop", "chicken", "mutton", "rabbit", "cod", "salmon", "potato", "kelp"];
@@ -73,7 +78,7 @@ export const BOOKS = ["minecraft:book", "minecraft:enchanted_book", "minecraft:w
 export const POTION_ITEMS = ["minecraft:potion", "minecraft:splash_potion", "minecraft:lingering_potion"];
 export const RAFT_ITEMS = ["minecraft:bamboo_raft", "minecraft:bamboo_chest_raft"];
 export const BOAT_ENTITIES = ["minecraft:boat", "minecraft:chest_boat"];
-export const FURNACES = ["minecraft:furnace", "minecraft:lit_furnace", "minecraft:blast_furnace", "minecraft:lit_blast_furnace"];
+export const FURNACES = ["minecraft:furnace", "minecraft:blast_furnace"];
 export const DIAMOND_ORES = ["minecraft:diamond_ore", "minecraft:deepslate_diamond_ore"];
 export const DAYLIGHT_SENSORS = ["minecraft:daylight_detector", "minecraft:daylight_detector_inverted"];
 export const BURN_CAUSES = ["fire", "fireTick", "lava", "campfire", "soulCampfire"];

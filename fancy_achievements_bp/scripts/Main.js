@@ -1,7 +1,7 @@
 import { CommandPermissionLevel, CustomCommandParamType, CustomCommandRegistry, CustomCommandStatus, Player, system, world } from "@minecraft/server";
 import { AchievementManager } from "./AchievementManager.js";
 import { ACHIEVEMENTS } from "./Achievements/Registry.js";
-import { SAVE_INTERVAL } from "./Config.js";
+import { HOSTILES, SAVE_INTERVAL } from "./Config.js";
 import { Forms } from "./Forms.js";
 import { PlayerWatcher } from "./PlayerWatcher.js";
 import { ProgressStore } from "./ProgressStore.js";
@@ -60,6 +60,9 @@ world.afterEvents.playerLeave.subscribe((ev) => {
     SharedState.stopSpyglass(ev.playerId);
     SharedState.ladders.delete(ev.playerId);
     SharedState.lastLocations.delete(ev.playerId);
+    SharedState.tickLocations.delete(ev.playerId);
+    SharedState.golemPlacements.delete(ev.playerId);
+    SharedState.daylightClickers.delete(ev.playerId);
     SharedState.bannerTicks.delete(ev.playerId);
 });
 
@@ -107,6 +110,14 @@ world.afterEvents.entityTamed.subscribe((ev) => {
     AchievementManager.dispatch("entityTamed", ev);
 });
 
+world.beforeEvents.playerInteractWithBlock.subscribe((ev) => {
+    AchievementManager.dispatch("beforePlayerInteractWithBlock", ev);
+});
+
+world.beforeEvents.explosion.subscribe((ev) => {
+    AchievementManager.dispatch("beforeExplosion", ev);
+});
+
 world.afterEvents.explosion.subscribe((ev) => {
     AchievementManager.dispatch("explosion", ev);
 });
@@ -133,6 +144,9 @@ world.afterEvents.leverAction.subscribe((ev) => {
 
 world.afterEvents.playerBreakBlock.subscribe((ev) => {
     AchievementManager.dispatch("playerBreakBlock", ev);
+    if (ev.brokenBlockPermutation.type.id === "minecraft:creaking_heart") {
+        AchievementManager.addToSet(ev.player, "kill_hostiles", "creaking", HOSTILES);
+    }
 });
 
 world.afterEvents.playerEmote.subscribe((ev) => {
