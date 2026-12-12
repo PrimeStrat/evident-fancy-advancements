@@ -1,0 +1,7 @@
+{
+    "name": "evident-fancy-achievements",
+    "private": true,
+    "scripts": {
+        "rebuild": "regolith run && regolith run build && python -m zipfile -c EvidentsFancyAchievements.mcaddon build/fancy_achievements_bp build/fancy_achievements_rp"
+    }
+}
