@@ -20,6 +20,9 @@ export class ProgressStore {
         if (!record) {
             const raw = world.getDynamicProperty(prop);
             record = typeof raw === "string" ? JSON.parse(raw) : { done: [], sets: {}, counts: {} };
+            record.done = record.done.map((id) => {
+                return id === "smelt_diamond" ? "collect_diamond_ore" : id;
+            });
             ProgressStore.records.set(prop, record);
         }
         return record;

@@ -78,7 +78,6 @@ export const BOOKS = ["minecraft:book", "minecraft:enchanted_book", "minecraft:w
 export const POTION_ITEMS = ["minecraft:potion", "minecraft:splash_potion", "minecraft:lingering_potion"];
 export const RAFT_ITEMS = ["minecraft:bamboo_raft", "minecraft:bamboo_chest_raft"];
 export const BOAT_ENTITIES = ["minecraft:boat", "minecraft:chest_boat"];
-export const FURNACES = ["minecraft:furnace", "minecraft:blast_furnace"];
 export const DIAMOND_ORES = ["minecraft:diamond_ore", "minecraft:deepslate_diamond_ore"];
 export const DAYLIGHT_SENSORS = ["minecraft:daylight_detector", "minecraft:daylight_detector_inverted"];
 export const BURN_CAUSES = ["fire", "fireTick", "lava", "campfire", "soulCampfire"];

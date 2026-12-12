@@ -92,7 +92,7 @@ import { DEFINITION as LimeShulker } from "./Inventory/LimeShulker.js";
 import { DEFINITION as RaftDay } from "./Riding/RaftDay.js";
 import { DEFINITION as WaterNether } from "./Interacting/WaterNether.js";
 import { DEFINITION as DragonElytra } from "./Equipment/DragonElytra.js";
-import { DEFINITION as SmeltDiamond } from "./Interacting/SmeltDiamond.js";
+import { DEFINITION as CollectDiamondOre } from "./Interacting/CollectDiamondOre.js";
 import { DEFINITION as Tripwire } from "./Redstone/Tripwire.js";
 import { DEFINITION as StareObserver } from "./Misc/StareObserver.js";
 import { DEFINITION as GraniteEnd } from "./Blocks/GraniteEnd.js";
@@ -194,7 +194,7 @@ export const ACHIEVEMENTS = Object.freeze([
     RaftDay,
     WaterNether,
     DragonElytra,
-    SmeltDiamond,
+    CollectDiamondOre,
     Tripwire,
     StareObserver,
     GraniteEnd,
