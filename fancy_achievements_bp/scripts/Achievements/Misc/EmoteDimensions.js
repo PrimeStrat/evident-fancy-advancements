@@ -7,6 +7,7 @@ export const DEFINITION = {
     task: "Emote in every dimension",
     message: "Dance off to save the universe!",
     goal: DIMENSIONS.length,
+    required: DIMENSIONS,
     unit: "dimensions",
     event: "playerEmote",
     /**

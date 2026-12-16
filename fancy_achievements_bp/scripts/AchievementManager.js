@@ -109,6 +109,35 @@ export class AchievementManager {
     }
 
     /**
+     * Rechecks saved progress against the current achievement lists and unlocks anything now complete.
+     * @param {Player} player Player whose progress is rechecked.
+     * @returns {void}
+     */
+    static refresh(player) {
+        const record = ProgressStore.get(player);
+        record.done = record.done.filter((id) => {
+            return AchievementManager.byId.has(id);
+        });
+        for (const [id, achievement] of AchievementManager.byId) {
+            if (record.done.includes(id) || achievement.goal === undefined) {
+                continue;
+            }
+            if (achievement.required && record.sets[id]) {
+                record.sets[id] = record.sets[id].filter((key) => {
+                    return achievement.required.includes(key);
+                });
+            }
+            const complete = achievement.required ? achievement.required.every((key) => {
+                return record.sets[id]?.includes(key);
+            }) : (record.counts[id] ?? 0) >= achievement.goal;
+            if (complete) {
+                AchievementManager.unlock(player, id);
+            }
+        }
+        ProgressStore.saveNow(record);
+    }
+
+    /**
      * Adds to an achievement counter.
      * @param {Player} player Player making progress.
      * @param {string} id Achievement id.

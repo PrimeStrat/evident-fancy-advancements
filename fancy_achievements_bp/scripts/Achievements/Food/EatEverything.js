@@ -7,6 +7,7 @@ export const DEFINITION = {
     task: "Eat every type of food in the game",
     message: "A balanced diet!",
     goal: FOODS.length,
+    required: FOODS,
     unit: "foods",
     event: "itemCompleteUse",
     /**

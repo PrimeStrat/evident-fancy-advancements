@@ -7,6 +7,7 @@ export const DEFINITION = {
     task: "Get every bucket",
     message: "BUCKETS OF FUN!!!!!!!!",
     goal: BUCKETS.length,
+    required: BUCKETS,
     unit: "buckets",
     event: "playerInventoryItemChange",
     /**

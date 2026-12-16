@@ -8,6 +8,7 @@ export const DEFINITION = {
     task: "Open every type of door",
     message: "LEGO City!",
     goal: DOORS.length,
+    required: DOORS,
     unit: "doors",
     triggers: [
         {

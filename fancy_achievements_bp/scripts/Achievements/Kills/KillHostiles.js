@@ -8,6 +8,7 @@ export const DEFINITION = {
     task: "Kill every hostile mob",
     message: "Monsters hunted!",
     goal: HOSTILES.length,
+    required: HOSTILES,
     unit: "mobs",
     event: "entityDie",
     /**

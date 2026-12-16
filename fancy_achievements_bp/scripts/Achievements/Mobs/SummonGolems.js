@@ -9,6 +9,7 @@ export const DEFINITION = {
     task: "Summon every golem",
     message: "The pumpkin patch!",
     goal: GOLEMS.length,
+    required: GOLEMS,
     unit: "golems",
     triggers: [
         {
