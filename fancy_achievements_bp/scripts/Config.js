@@ -43,7 +43,7 @@ export const HOSTILES = [
 ];
 
 export const TAMEABLES = [
-    "parrot", "cat", "wolf", "horse", "donkey", "mule", "nautilus", "zombie_nautilus", "llama", "trader_llama"
+    "parrot", "cat", "wolf", "horse", "donkey", "mule", "nautilus", "zombie_nautilus", "llama"
 ];
 
 export const BUCKETS = [
