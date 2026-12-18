@@ -44,13 +44,6 @@ system.beforeEvents.startup.subscribe((ev) => {
     registerPlayerCommand(registry, "efa:settings", "Open the achievement settings.", CommandPermissionLevel.GameDirectors, [], (player) => {
         Forms.openSettings(player);
     });
-    registerPlayerCommand(registry, "efa:refresh", "Recheck everyone's achievement progress.", CommandPermissionLevel.GameDirectors, [], (player) => {
-        const players = world.getAllPlayers();
-        players.forEach((online) => {
-            AchievementManager.refresh(online);
-        });
-        player.sendMessage("§aRechecked achievement progress for " + players.length + " online players.§r");
-    });
     registerPlayerCommand(registry, "efa:reset", "Reset all achievement progress.", CommandPermissionLevel.GameDirectors, [], (player) => {
         Forms.openReset(player);
     });
@@ -61,6 +54,10 @@ world.afterEvents.worldLoad.subscribe(() => {
     system.runInterval(() => {
         ProgressStore.flush();
     }, SAVE_INTERVAL);
+});
+
+world.afterEvents.playerSpawn.subscribe((ev) => {
+    AchievementManager.refresh(ev.player);
 });
 
 world.afterEvents.playerLeave.subscribe((ev) => {
